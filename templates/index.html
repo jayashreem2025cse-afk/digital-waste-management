@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Waste Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header class="hero">
+            <h1>Digital Waste Management System</h1>
+            <p class="subtitle">Report waste issues quickly and easily for a cleaner environment</p>
+        </header>
+
+        <section class="form-box">
+            <h2>Add Complaint</h2>
+            <form action="/add" method="POST">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" placeholder="Enter location" required>
+
+                <label for="description">Description</label>
+                <input type="text" id="description" name="description" placeholder="Enter waste issue details" required>
+
+                <button type="submit">Add Complaint</button>
+            </form>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <h3>Easy Reporting</h3>
+                <p>Users can quickly submit complaints about waste issues.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Complaint Tracking</h3>
+                <p>Each complaint is stored with status for monitoring.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Cleaner Environment</h3>
+                <p>Helps authorities identify and resolve waste problems faster.</p>
+            </div>
+        </section>
+
+        <section class="complaint-section">
+            <h2>Complaint List</h2>
+
+            {% for complaint in complaints %}
+            <div class="complaint-card">
+                <p><span>Location:</span> {{ complaint.location }}</p>
+                <p><span>Description:</span> {{ complaint.description }}</p>
+                <p><span>Status:</span> {{ complaint.status }}</p>
+                <a href="/delete/{{ complaint._id }}" class="delete-btn">Delete</a>
+            </div>
+            {% endfor %}
+        </section>
+
+        <footer>
+            <p>Digital Waste Management System | Python Flask Project</p>
+        </footer>
+    </div>
+
+</body>
+</html>
